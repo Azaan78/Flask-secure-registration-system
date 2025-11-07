@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Register</h1>
+
+<form method="POST" novalidate>
+    {{ form.csrf_token }}
+
+    <label for="username">Username:</label>
+    {{ form.username(id="username", placeholders="3-30 chars, letters and underscores")}}
+    {% if form.username.errors %}
+        <div class="error">{{ form.username.errors[0] }}</div>
+    {% endif %}
+
+    <label for="email">Email:</label>
+    {{ form.email(id="email", placeholders="email@institution.ed or .ac.uk or .org")}}
+    {% if form.email.errors %}
+        <div class="error">{{ form.email.errors[0] }}</div>
+    {% endif %}
+
+    <label for="password">Password:</label>
+    {{ form.password(id="password", placeholders="Minimum 12 chars and must be strong password")}}
+    {% if form.password.errors %}
+        <div class="error">{{ form.password.errors[0] }}</div>
+    {% endif %}
+
+    <label for="confirm">Confirm password:</label>
+    {{ form.confirm(id="confirm", placeholders="Passwords must match")}}
+    {% if form.confirm.errors %}
+        <div class="error">{{ form.confirm.errors[0] }}</div>
+    {% endif %}
+
+    <label for="bio">Bio</label>
+    {{ form.bio(id="bio", row=6, placeholder="Tell us about yourself (optional)")}}
+    {% if form.bio.errors %}
+    <div class="error">{{ form.bio.errors[0] }}</div>
+    {% endif %}
+
+    {{ form.submit() }}
+</form>
+
+{% if bio %}
+    <p>Bio: {{ bio }}</p>
+{% endif %}
+{% endblock %}
